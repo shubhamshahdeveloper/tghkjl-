@@ -1,0 +1,185 @@
+{
+  "version": "1.0.0",
+  "disclaimer": "All thresholds are configurable engineering defaults for preliminary layout evaluation, not NASA flight certification. The 25 m³ per crew NHV reference originates from a NASA study of a 6-crew Mars Design Reference Mission (NTRS 20140016951). Acoustic ratings (NC-30 to NC-60) represent preliminary adjacency checks rather than full computational acoustic simulation.",
+  "nhvTargetPerCrewBaseM3": 25.0,
+  "nhvReferenceStudyCrew": 6,
+  "nhvReferenceStudyDays": 180,
+  "shortMissionThresholdDays": 30,
+  "longMissionThresholdDays": 365,
+  "minCorridorWidthM": 0.85,
+  "hullWallThicknessM": 0.08,
+  "sharedFunctionVolumeDiscount": 0.24,
+  "scoreWeights": {
+    "safety": 35,
+    "spaceEfficiency": 25,
+    "crewComfort": 20,
+    "accessibility": 10,
+    "functionalArrangement": 10
+  },
+  "criticalSafetyCap": 50,
+  "zones": {
+    "sleep": {
+      "label": "Crew Sleep Quarters",
+      "shortLabel": "Sleep",
+      "color": "#8E7FA8",
+      "noiseClass": "quiet",
+      "ncRating": 30,
+      "ncLabel": "NC-30",
+      "minVolumeBase": 1.6,
+      "minVolumePerCrew": 0.65,
+      "defaultDimensions": [2.4, 1.55, 1.25],
+      "description": "Private acoustic-isolated crew sleep berths (target <= NC-30)."
+    },
+    "hygiene": {
+      "label": "Hygiene & Waste",
+      "shortLabel": "Hygiene",
+      "color": "#7FA39A",
+      "noiseClass": "moderate",
+      "ncRating": 45,
+      "ncLabel": "NC-45",
+      "minVolumeBase": 1.4,
+      "minVolumePerCrew": 0.45,
+      "defaultDimensions": [1.9, 1.65, 1.2],
+      "description": "Full-body cleansing, UWMS waste management, and personal hygiene enclosure."
+    },
+    "food": {
+      "label": "Galley & Dining",
+      "shortLabel": "Food",
+      "color": "#C08A5A",
+      "noiseClass": "moderate",
+      "ncRating": 45,
+      "ncLabel": "NC-45",
+      "minVolumeBase": 1.8,
+      "minVolumePerCrew": 0.55,
+      "defaultDimensions": [2.4, 1.55, 1.25],
+      "description": "Food rehydration, thermal galley, and communal crew dining table."
+    },
+    "exercise": {
+      "label": "Resistive Exercise",
+      "shortLabel": "Exercise",
+      "color": "#B06A72",
+      "noiseClass": "loud",
+      "ncRating": 60,
+      "ncLabel": "NC-60",
+      "minVolumeBase": 2.2,
+      "minVolumePerCrew": 0.45,
+      "defaultDimensions": [2.4, 1.65, 1.3],
+      "description": "ARED resistive rig and vibration-isolated treadmill countermeasure station."
+    },
+    "work": {
+      "label": "Workstation & Lab",
+      "shortLabel": "Work",
+      "color": "#8A9A6B",
+      "noiseClass": "loud",
+      "ncRating": 50,
+      "ncLabel": "NC-50",
+      "minVolumeBase": 2.0,
+      "minVolumePerCrew": 0.6,
+      "defaultDimensions": [2.5, 1.6, 1.25],
+      "description": "Flight ops console, payload science racks, and avionics workstations (ref NC-50)."
+    },
+    "medical": {
+      "label": "Medical Bay",
+      "shortLabel": "Medical",
+      "color": "#D8D3C4",
+      "noiseClass": "quiet",
+      "ncRating": 35,
+      "ncLabel": "NC-35",
+      "minVolumeBase": 1.6,
+      "minVolumePerCrew": 0.35,
+      "defaultDimensions": [2.1, 1.55, 1.15],
+      "description": "Crew health care, trauma stabilization restraint, and diagnostic stowage."
+    },
+    "storage": {
+      "label": "Logistics & Stowage",
+      "shortLabel": "Storage",
+      "color": "#7C7A74",
+      "noiseClass": "quiet",
+      "ncRating": 40,
+      "ncLabel": "NC-40",
+      "minVolumeBase": 1.6,
+      "minVolumePerCrew": 0.55,
+      "defaultDimensions": [2.1, 1.55, 1.2],
+      "description": "Consumables, spares, CTB bags, and acoustic buffer rack volume."
+    }
+  },
+  "compatibleSharing": [
+    {
+      "pair": ["food", "work"],
+      "volumeSavingRatio": 0.24,
+      "note": "Multi-use wardroom table supports both crew dining and laptop/planning work (NASA NTRS 20120009534)."
+    },
+    {
+      "pair": ["storage", "work"],
+      "volumeSavingRatio": 0.15,
+      "note": "Perimeter stowage racks integrated behind lab/workstation panels."
+    },
+    {
+      "pair": ["medical", "hygiene"],
+      "volumeSavingRatio": 0.12,
+      "note": "Shared water/sanitation plumbing loop when separated by deployable partition."
+    }
+  ],
+  "adjacencyConflicts": [
+    {
+      "zoneA": "sleep",
+      "zoneB": "exercise",
+      "minDistanceM": 3.2,
+      "severity": "critical",
+      "category": "Crew Comfort",
+      "ruleName": "Sleep–Exercise Acoustic & Vibration Isolation",
+      "reason": "Resistive exercise and treadmill equipment generate structure-borne vibration and ~NC-60 noise right next to NC-30 sleep berths, degrading crew sleep quality.",
+      "suggestedFix": "Separate Sleep and Exercise by at least 3.2 m or place Storage/Work between them in different module bays."
+    },
+    {
+      "zoneA": "food",
+      "zoneB": "hygiene",
+      "minDistanceM": 2.4,
+      "severity": "critical",
+      "category": "Safety",
+      "ruleName": "Galley–Hygiene Contamination Separation",
+      "reason": "Placing food preparation adjacent to waste/hygiene increases aerosol cross-contamination and odor transfer risks in closed-loop microgravity air.",
+      "suggestedFix": "Move Hygiene at least 2.4 m away from Food or into an isolated module/air-return branch."
+    },
+    {
+      "zoneA": "sleep",
+      "zoneB": "work",
+      "minDistanceM": 2.2,
+      "severity": "warning",
+      "category": "Crew Comfort",
+      "ruleName": "Sleep–Workstation Acoustic Buffer",
+      "reason": "Active avionics fans and shift-change voice loops (~NC-50) adjacent to sleep quarters (~NC-30) can disturb off-duty crew rest.",
+      "suggestedFix": "Buffer Sleep from Work with Storage racks or increase separation beyond 2.2 m."
+    },
+    {
+      "zoneA": "sleep",
+      "zoneB": "hygiene",
+      "minDistanceM": 1.6,
+      "severity": "warning",
+      "category": "Crew Comfort",
+      "ruleName": "Sleep–Hygiene Fan & Pump Noise",
+      "reason": "Hygiene airflow separators and waste fans create intermittent noise near sleep berths.",
+      "suggestedFix": "Insert at least 1.6 m separation or an acoustic stowage bulkhead between Sleep and Hygiene."
+    },
+    {
+      "zoneA": "medical",
+      "zoneB": "exercise",
+      "minDistanceM": 2.4,
+      "severity": "warning",
+      "category": "Functional Arrangement",
+      "ruleName": "Medical–Exercise Vibration Interference",
+      "reason": "High-force exercise loads can interfere with delicate diagnostic procedures and patient stabilization in the Medical Bay.",
+      "suggestedFix": "Relocate Medical away from the Exercise rig by at least 2.4 m."
+    },
+    {
+      "zoneA": "food",
+      "zoneB": "medical",
+      "minDistanceM": 1.5,
+      "severity": "warning",
+      "category": "Functional Arrangement",
+      "ruleName": "Galley–Medical Separation",
+      "reason": "Food prep particulates and odors should not drift directly into sterile medical treatment zones.",
+      "suggestedFix": "Increase separation between Food and Medical to at least 1.5 m."
+    }
+  ]
+}

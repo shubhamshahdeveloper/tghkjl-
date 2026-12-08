@@ -1,0 +1,2463 @@
+[
+  {
+    "id": "layout-space_efficient-mxeh3bhm",
+    "name": "Orbital Research Outpost Alpha — Space-Efficient Layout",
+    "layout": {
+      "id": "layout-space_efficient-mxeh3bhm",
+      "name": "Orbital Research Outpost Alpha — Space-Efficient Layout",
+      "strategy": "space_efficient",
+      "mission": {
+        "id": "mission-alpha-4",
+        "name": "Orbital Research Outpost Alpha",
+        "crewSize": 4,
+        "missionDays": 180,
+        "habitatShape": "modular_station",
+        "moduleLength": 8.2,
+        "moduleRadius": 2.25,
+        "moduleCount": 3,
+        "requiredZones": [
+          "sleep",
+          "hygiene",
+          "food",
+          "exercise",
+          "work",
+          "medical",
+          "storage"
+        ],
+        "notes": "Microgravity LEO/Cis-Lunar orbital laboratory for 4 crew over a 180-day increment. Prioritizes acoustic sleep isolation and dual-hatch evacuation."
+      },
+      "modules": [
+        {
+          "id": "mod-node",
+          "name": "Central Hub Node",
+          "shape": "node",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 3.8,
+          "radius": 2.064,
+          "connections": [
+            "mod-hab",
+            "mod-lab",
+            "mod-dock",
+            "mod-radial"
+          ]
+        },
+        {
+          "id": "mod-hab",
+          "name": "Forward Crew Quarters Module",
+          "shape": "cylinder",
+          "position": [
+            -6,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 8.2,
+          "radius": 2.15,
+          "connections": [
+            "mod-node",
+            "mod-dock-fwd"
+          ]
+        },
+        {
+          "id": "mod-lab",
+          "name": "Aft Science & Countermeasures Module",
+          "shape": "cylinder",
+          "position": [
+            6,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 8.2,
+          "radius": 2.15,
+          "connections": [
+            "mod-node",
+            "mod-eclss"
+          ]
+        },
+        {
+          "id": "mod-dock",
+          "name": "Port Docking Airlock",
+          "shape": "docking_port",
+          "position": [
+            0,
+            0,
+            -3.05
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "length": 2.3,
+          "radius": 1.35,
+          "connections": [
+            "mod-node"
+          ]
+        },
+        {
+          "id": "mod-dock-fwd",
+          "name": "Forward Emergency Airlock",
+          "shape": "docking_port",
+          "position": [
+            -11.2,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 2.2,
+          "radius": 1.35,
+          "connections": [
+            "mod-hab"
+          ]
+        },
+        {
+          "id": "mod-eclss",
+          "name": "Aft ECLSS Life-Support Unit",
+          "shape": "life_support",
+          "position": [
+            11.35,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 2.5,
+          "radius": 1.55,
+          "connections": [
+            "mod-lab"
+          ]
+        },
+        {
+          "id": "mod-radial",
+          "name": "Starboard Logistics & Galley Node",
+          "shape": "cylinder",
+          "position": [
+            0,
+            0,
+            5.098
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "length": 6.396,
+          "radius": 2.0425,
+          "connections": [
+            "mod-node"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "zone-sleep-1",
+          "name": "Crew Sleep Quarters",
+          "type": "sleep",
+          "moduleId": "mod-hab",
+          "position": [
+            -7.97,
+            0,
+            -1.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.45,
+            1.55,
+            1.16
+          ],
+          "volume": 4.41,
+          "noiseClass": "quiet"
+        },
+        {
+          "id": "zone-exercise-2",
+          "name": "Resistive Exercise",
+          "type": "exercise",
+          "moduleId": "mod-lab",
+          "position": [
+            7.97,
+            0,
+            1.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.45,
+            1.55,
+            1.16
+          ],
+          "volume": 4.41,
+          "noiseClass": "loud"
+        },
+        {
+          "id": "zone-medical-3",
+          "name": "Medical Bay",
+          "type": "medical",
+          "moduleId": "mod-node",
+          "position": [
+            -1.05,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.3,
+            1.45,
+            1.1
+          ],
+          "volume": 2.07,
+          "noiseClass": "quiet"
+        },
+        {
+          "id": "zone-hygiene-4",
+          "name": "Hygiene & Waste",
+          "type": "hygiene",
+          "moduleId": "mod-hab",
+          "position": [
+            -7.97,
+            0,
+            1.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.94,
+            1.55,
+            1.16
+          ],
+          "volume": 3.49,
+          "noiseClass": "moderate"
+        },
+        {
+          "id": "zone-food-5",
+          "name": "Galley & Dining",
+          "type": "food",
+          "moduleId": "mod-radial",
+          "position": [
+            1.12,
+            0,
+            3.56
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "dimensions": [
+            2.17,
+            1.42,
+            1.07
+          ],
+          "volume": 3.3,
+          "noiseClass": "moderate",
+          "sharedWith": [
+            "work"
+          ]
+        },
+        {
+          "id": "zone-work-6",
+          "name": "Workstation & Lab",
+          "type": "work",
+          "moduleId": "mod-lab",
+          "position": [
+            7.97,
+            0,
+            -1.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.55,
+            1.55,
+            1.16
+          ],
+          "volume": 4.58,
+          "noiseClass": "loud"
+        },
+        {
+          "id": "zone-storage-7",
+          "name": "Logistics & Stowage",
+          "type": "storage",
+          "moduleId": "mod-hab",
+          "position": [
+            -4.03,
+            0,
+            -1.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.14,
+            1.55,
+            1.16
+          ],
+          "volume": 3.85,
+          "noiseClass": "quiet",
+          "sharedWith": [
+            "work"
+          ]
+        }
+      ],
+      "hatches": [
+        {
+          "id": "hatch-node-radial",
+          "label": "Starboard Module Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-radial",
+          "position": [
+            0,
+            0,
+            1.9
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-hab",
+          "label": "Forward Habitation Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-hab",
+          "position": [
+            -1.9,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-lab",
+          "label": "Aft Lab Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-lab",
+          "position": [
+            1.9,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-dock",
+          "label": "Port Airlock Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-dock",
+          "position": [
+            0,
+            0,
+            -1.9
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-port",
+          "label": "Primary Docking Exit",
+          "moduleAId": "mod-dock",
+          "moduleBId": null,
+          "position": [
+            0,
+            0,
+            -4.199999999999999
+          ],
+          "isExit": true
+        },
+        {
+          "id": "hatch-hab-fwd-dock",
+          "label": "Forward Airlock Hatch",
+          "moduleAId": "mod-hab",
+          "moduleBId": "mod-dock-fwd",
+          "position": [
+            -10.1,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-fwd",
+          "label": "Forward Emergency EVA Exit",
+          "moduleAId": "mod-dock-fwd",
+          "moduleBId": null,
+          "position": [
+            -12.3,
+            0,
+            0
+          ],
+          "isExit": true
+        },
+        {
+          "id": "hatch-lab-eclss",
+          "label": "Aft ECLSS Hatch",
+          "moduleAId": "mod-lab",
+          "moduleBId": "mod-eclss",
+          "position": [
+            10.1,
+            0,
+            0
+          ],
+          "isExit": false
+        }
+      ],
+      "createdAt": "2026-12-08T09:04:21.994Z",
+      "updatedAt": "2026-12-08T09:04:21.994Z",
+      "version": 1
+    },
+    "validation": {
+      "totalScore": 97,
+      "uncappedScore": 97,
+      "cappedByCriticalSafety": false,
+      "categoryScores": {
+        "safety": 35,
+        "spaceEfficiency": 22,
+        "crewComfort": 20,
+        "accessibility": 10,
+        "functionalArrangement": 10
+      },
+      "issues": [
+        {
+          "id": "pass-bounds",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "Pressure Hull Envelope Check",
+          "affectedIds": [],
+          "measuredValue": "7 zones verified",
+          "limit": "Zero hull protrusions",
+          "reason": "All zones sit cleanly inside cylindrical pressure hull boundaries.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-overlaps",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "Collision-Free Placement",
+          "affectedIds": [],
+          "measuredValue": "0 overlaps",
+          "limit": "0 overlaps",
+          "reason": "No functional zones intersect or collide in 3D space.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-bfs",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "BFS Emergency Exit Connectivity",
+          "affectedIds": [],
+          "measuredValue": "7/7 zones connected",
+          "limit": "100% reachability",
+          "reason": "Every crew zone has a verified unobstructed graph path to an active exit hatch.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-acoustics",
+          "severity": "pass",
+          "category": "Crew Comfort",
+          "ruleName": "Sleep Acoustic Separation (NC-30 vs NC-50/60)",
+          "affectedIds": [],
+          "measuredValue": "All loud zones isolated",
+          "limit": "Sleep ≥ 3.2 m from Exercise, ≥ 2.2 m from Work",
+          "reason": "Preliminary adjacency check confirms Sleep quarters are buffered from loud operational zones.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-nhv",
+          "severity": "pass",
+          "category": "Space Efficiency",
+          "ruleName": "Net Habitable Volume Target Met",
+          "affectedIds": [],
+          "measuredValue": "75.1 m³/crew",
+          "limit": "≥ 25.0 m³/crew",
+          "reason": "Habitable volume per crew member satisfies the mission-adapted NHV baseline.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "zone-vol-medical",
+          "severity": "warning",
+          "category": "Space Efficiency",
+          "ruleName": "Medical Volume Undersized",
+          "affectedIds": [
+            "zone-medical-3"
+          ],
+          "measuredValue": "2.1 m³",
+          "limit": "≥ 3.0 m³ for 4 crew",
+          "reason": "Medical Bay volume is below the crew-scaled functional allocation.",
+          "suggestedFix": "Increase Medical dimensions in the Properties panel."
+        },
+        {
+          "id": "pass-med-access",
+          "severity": "pass",
+          "category": "Accessibility",
+          "ruleName": "Medical Egress Proximity",
+          "affectedIds": [
+            "zone-medical-3"
+          ],
+          "measuredValue": "5.3 m to exit",
+          "limit": "≤ 8.5 m",
+          "reason": "Medical Bay has direct, short-distance access to an active evacuation hatch.",
+          "suggestedFix": "No action needed."
+        }
+      ],
+      "criticalCount": 0,
+      "warningCount": 1,
+      "passedCount": 6,
+      "volumeStats": {
+        "totalHullVolume": 417.3,
+        "netHabitableVolume": 300.4,
+        "usedZoneVolume": 26.1,
+        "volumePerCrew": 75.1,
+        "targetVolumePerCrew": 25,
+        "corridorVolume": 275.7,
+        "utilizationRatio": 0.09,
+        "sharedVolumeSavings": 1.4
+      },
+      "exitPaths": [
+        {
+          "zoneId": "zone-sleep-1",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -7.97,
+              0,
+              -1.2
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.61
+        },
+        {
+          "zoneId": "zone-exercise-2",
+          "reachable": true,
+          "pathPoints": [
+            [
+              7.97,
+              0,
+              1.2
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              1.9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 12.51
+        },
+        {
+          "zoneId": "zone-medical-3",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -1.05,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 4,
+          "distanceMeters": 5.65
+        },
+        {
+          "zoneId": "zone-hygiene-4",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -7.97,
+              0,
+              1.2
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.61
+        },
+        {
+          "zoneId": "zone-food-5",
+          "reachable": true,
+          "pathPoints": [
+            [
+              1.12,
+              0,
+              3.56
+            ],
+            [
+              0,
+              0,
+              5.098
+            ],
+            [
+              0,
+              0,
+              1.9
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 11.2
+        },
+        {
+          "zoneId": "zone-work-6",
+          "reachable": true,
+          "pathPoints": [
+            [
+              7.97,
+              0,
+              -1.2
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              1.9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 12.51
+        },
+        {
+          "zoneId": "zone-storage-7",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -4.03,
+              0,
+              -1.2
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.61
+        }
+      ],
+      "rulesDisclaimer": "All thresholds are configurable engineering defaults for preliminary layout evaluation, not NASA flight certification. The 25 m³ per crew NHV reference originates from a NASA study of a 6-crew Mars Design Reference Mission (NTRS 20140016951). Acoustic ratings (NC-30 to NC-60) represent preliminary adjacency checks rather than full computational acoustic simulation."
+    },
+    "savedAt": "2026-12-08T09:04:21.994Z",
+    "storageSource": "server_local"
+  },
+  {
+    "id": "layout-crew_comfort-mxeh3bhm",
+    "name": "Orbital Research Outpost Alpha — Crew-Comfort Layout",
+    "layout": {
+      "id": "layout-crew_comfort-mxeh3bhm",
+      "name": "Orbital Research Outpost Alpha — Crew-Comfort Layout",
+      "strategy": "crew_comfort",
+      "mission": {
+        "id": "mission-alpha-4",
+        "name": "Orbital Research Outpost Alpha",
+        "crewSize": 4,
+        "missionDays": 180,
+        "habitatShape": "modular_station",
+        "moduleLength": 8.2,
+        "moduleRadius": 2.25,
+        "moduleCount": 3,
+        "requiredZones": [
+          "sleep",
+          "hygiene",
+          "food",
+          "exercise",
+          "work",
+          "medical",
+          "storage"
+        ],
+        "notes": "Microgravity LEO/Cis-Lunar orbital laboratory for 4 crew over a 180-day increment. Prioritizes acoustic sleep isolation and dual-hatch evacuation."
+      },
+      "modules": [
+        {
+          "id": "mod-node",
+          "name": "Central Hub Node",
+          "shape": "node",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 3.8,
+          "radius": 2.304,
+          "connections": [
+            "mod-hab",
+            "mod-lab",
+            "mod-dock",
+            "mod-radial"
+          ]
+        },
+        {
+          "id": "mod-hab",
+          "name": "Forward Crew Quarters Module",
+          "shape": "cylinder",
+          "position": [
+            -6,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 8.2,
+          "radius": 2.4,
+          "connections": [
+            "mod-node",
+            "mod-dock-fwd"
+          ]
+        },
+        {
+          "id": "mod-lab",
+          "name": "Aft Science & Countermeasures Module",
+          "shape": "cylinder",
+          "position": [
+            6,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 8.2,
+          "radius": 2.4,
+          "connections": [
+            "mod-node",
+            "mod-eclss"
+          ]
+        },
+        {
+          "id": "mod-dock",
+          "name": "Port Docking Airlock",
+          "shape": "docking_port",
+          "position": [
+            0,
+            0,
+            -3.05
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "length": 2.3,
+          "radius": 1.35,
+          "connections": [
+            "mod-node"
+          ]
+        },
+        {
+          "id": "mod-dock-fwd",
+          "name": "Forward Emergency Airlock",
+          "shape": "docking_port",
+          "position": [
+            -11.2,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 2.2,
+          "radius": 1.35,
+          "connections": [
+            "mod-hab"
+          ]
+        },
+        {
+          "id": "mod-eclss",
+          "name": "Aft ECLSS Life-Support Unit",
+          "shape": "life_support",
+          "position": [
+            11.35,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 2.5,
+          "radius": 1.55,
+          "connections": [
+            "mod-lab"
+          ]
+        },
+        {
+          "id": "mod-radial",
+          "name": "Starboard Logistics & Galley Node",
+          "shape": "cylinder",
+          "position": [
+            0,
+            0,
+            5.098
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "length": 6.396,
+          "radius": 2.28,
+          "connections": [
+            "mod-node"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "zone-sleep-1",
+          "name": "Crew Sleep Quarters",
+          "type": "sleep",
+          "moduleId": "mod-hab",
+          "position": [
+            -7.97,
+            0,
+            -1.34
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.45,
+            1.55,
+            1.25
+          ],
+          "volume": 4.75,
+          "noiseClass": "quiet"
+        },
+        {
+          "id": "zone-exercise-2",
+          "name": "Resistive Exercise",
+          "type": "exercise",
+          "moduleId": "mod-lab",
+          "position": [
+            7.97,
+            0,
+            1.34
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.45,
+            1.65,
+            1.3
+          ],
+          "volume": 5.26,
+          "noiseClass": "loud"
+        },
+        {
+          "id": "zone-medical-3",
+          "name": "Medical Bay",
+          "type": "medical",
+          "moduleId": "mod-node",
+          "position": [
+            -1.05,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.3,
+            1.45,
+            1.1
+          ],
+          "volume": 2.07,
+          "noiseClass": "quiet"
+        },
+        {
+          "id": "zone-hygiene-4",
+          "name": "Hygiene & Waste",
+          "type": "hygiene",
+          "moduleId": "mod-hab",
+          "position": [
+            -7.97,
+            0,
+            1.34
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.94,
+            1.65,
+            1.2
+          ],
+          "volume": 3.84,
+          "noiseClass": "moderate"
+        },
+        {
+          "id": "zone-food-5",
+          "name": "Galley & Dining",
+          "type": "food",
+          "moduleId": "mod-radial",
+          "position": [
+            1.25,
+            0,
+            3.56
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "dimensions": [
+            2.17,
+            1.52,
+            1.19
+          ],
+          "volume": 3.93,
+          "noiseClass": "moderate"
+        },
+        {
+          "id": "zone-work-6",
+          "name": "Workstation & Lab",
+          "type": "work",
+          "moduleId": "mod-lab",
+          "position": [
+            7.97,
+            0,
+            -1.34
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.55,
+            1.6,
+            1.25
+          ],
+          "volume": 5.1,
+          "noiseClass": "loud"
+        },
+        {
+          "id": "zone-storage-7",
+          "name": "Logistics & Stowage",
+          "type": "storage",
+          "moduleId": "mod-hab",
+          "position": [
+            -4.03,
+            0,
+            -1.34
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.14,
+            1.55,
+            1.2
+          ],
+          "volume": 3.98,
+          "noiseClass": "quiet"
+        }
+      ],
+      "hatches": [
+        {
+          "id": "hatch-node-radial",
+          "label": "Starboard Module Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-radial",
+          "position": [
+            0,
+            0,
+            1.9
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-hab",
+          "label": "Forward Habitation Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-hab",
+          "position": [
+            -1.9,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-lab",
+          "label": "Aft Lab Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-lab",
+          "position": [
+            1.9,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-dock",
+          "label": "Port Airlock Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-dock",
+          "position": [
+            0,
+            0,
+            -1.9
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-port",
+          "label": "Primary Docking Exit",
+          "moduleAId": "mod-dock",
+          "moduleBId": null,
+          "position": [
+            0,
+            0,
+            -4.199999999999999
+          ],
+          "isExit": true
+        },
+        {
+          "id": "hatch-hab-fwd-dock",
+          "label": "Forward Airlock Hatch",
+          "moduleAId": "mod-hab",
+          "moduleBId": "mod-dock-fwd",
+          "position": [
+            -10.1,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-fwd",
+          "label": "Forward Emergency EVA Exit",
+          "moduleAId": "mod-dock-fwd",
+          "moduleBId": null,
+          "position": [
+            -12.3,
+            0,
+            0
+          ],
+          "isExit": true
+        },
+        {
+          "id": "hatch-lab-eclss",
+          "label": "Aft ECLSS Hatch",
+          "moduleAId": "mod-lab",
+          "moduleBId": "mod-eclss",
+          "position": [
+            10.1,
+            0,
+            0
+          ],
+          "isExit": false
+        }
+      ],
+      "createdAt": "2026-12-08T09:04:21.994Z",
+      "updatedAt": "2026-12-08T09:04:21.994Z",
+      "version": 1
+    },
+    "validation": {
+      "totalScore": 97,
+      "uncappedScore": 97,
+      "cappedByCriticalSafety": false,
+      "categoryScores": {
+        "safety": 35,
+        "spaceEfficiency": 22,
+        "crewComfort": 20,
+        "accessibility": 10,
+        "functionalArrangement": 10
+      },
+      "issues": [
+        {
+          "id": "pass-bounds",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "Pressure Hull Envelope Check",
+          "affectedIds": [],
+          "measuredValue": "7 zones verified",
+          "limit": "Zero hull protrusions",
+          "reason": "All zones sit cleanly inside cylindrical pressure hull boundaries.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-overlaps",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "Collision-Free Placement",
+          "affectedIds": [],
+          "measuredValue": "0 overlaps",
+          "limit": "0 overlaps",
+          "reason": "No functional zones intersect or collide in 3D space.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-bfs",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "BFS Emergency Exit Connectivity",
+          "affectedIds": [],
+          "measuredValue": "7/7 zones connected",
+          "limit": "100% reachability",
+          "reason": "Every crew zone has a verified unobstructed graph path to an active exit hatch.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-acoustics",
+          "severity": "pass",
+          "category": "Crew Comfort",
+          "ruleName": "Sleep Acoustic Separation (NC-30 vs NC-50/60)",
+          "affectedIds": [],
+          "measuredValue": "All loud zones isolated",
+          "limit": "Sleep ≥ 3.2 m from Exercise, ≥ 2.2 m from Work",
+          "reason": "Preliminary adjacency check confirms Sleep quarters are buffered from loud operational zones.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-nhv",
+          "severity": "pass",
+          "category": "Space Efficiency",
+          "ruleName": "Net Habitable Volume Target Met",
+          "affectedIds": [],
+          "measuredValue": "90.4 m³/crew",
+          "limit": "≥ 25.0 m³/crew",
+          "reason": "Habitable volume per crew member satisfies the mission-adapted NHV baseline.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "zone-vol-medical",
+          "severity": "warning",
+          "category": "Space Efficiency",
+          "ruleName": "Medical Volume Undersized",
+          "affectedIds": [
+            "zone-medical-3"
+          ],
+          "measuredValue": "2.1 m³",
+          "limit": "≥ 3.0 m³ for 4 crew",
+          "reason": "Medical Bay volume is below the crew-scaled functional allocation.",
+          "suggestedFix": "Increase Medical dimensions in the Properties panel."
+        },
+        {
+          "id": "pass-med-access",
+          "severity": "pass",
+          "category": "Accessibility",
+          "ruleName": "Medical Egress Proximity",
+          "affectedIds": [
+            "zone-medical-3"
+          ],
+          "measuredValue": "5.3 m to exit",
+          "limit": "≤ 8.5 m",
+          "reason": "Medical Bay has direct, short-distance access to an active evacuation hatch.",
+          "suggestedFix": "No action needed."
+        }
+      ],
+      "criticalCount": 0,
+      "warningCount": 1,
+      "passedCount": 6,
+      "volumeStats": {
+        "totalHullVolume": 502.4,
+        "netHabitableVolume": 361.7,
+        "usedZoneVolume": 28.9,
+        "volumePerCrew": 90.4,
+        "targetVolumePerCrew": 25,
+        "corridorVolume": 332.8,
+        "utilizationRatio": 0.08,
+        "sharedVolumeSavings": 0
+      },
+      "exitPaths": [
+        {
+          "zoneId": "zone-sleep-1",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -7.97,
+              0,
+              -1.34
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.68
+        },
+        {
+          "zoneId": "zone-exercise-2",
+          "reachable": true,
+          "pathPoints": [
+            [
+              7.97,
+              0,
+              1.34
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              1.9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 12.58
+        },
+        {
+          "zoneId": "zone-medical-3",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -1.05,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 4,
+          "distanceMeters": 5.65
+        },
+        {
+          "zoneId": "zone-hygiene-4",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -7.97,
+              0,
+              1.34
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.68
+        },
+        {
+          "zoneId": "zone-food-5",
+          "reachable": true,
+          "pathPoints": [
+            [
+              1.25,
+              0,
+              3.56
+            ],
+            [
+              0,
+              0,
+              5.098
+            ],
+            [
+              0,
+              0,
+              1.9
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 11.28
+        },
+        {
+          "zoneId": "zone-work-6",
+          "reachable": true,
+          "pathPoints": [
+            [
+              7.97,
+              0,
+              -1.34
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              1.9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 12.58
+        },
+        {
+          "zoneId": "zone-storage-7",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -4.03,
+              0,
+              -1.34
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.68
+        }
+      ],
+      "rulesDisclaimer": "All thresholds are configurable engineering defaults for preliminary layout evaluation, not NASA flight certification. The 25 m³ per crew NHV reference originates from a NASA study of a 6-crew Mars Design Reference Mission (NTRS 20140016951). Acoustic ratings (NC-30 to NC-60) represent preliminary adjacency checks rather than full computational acoustic simulation."
+    },
+    "savedAt": "2026-12-08T09:04:21.994Z",
+    "storageSource": "server_local"
+  },
+  {
+    "id": "layout-safety_focused-mxeh3bhn",
+    "name": "Orbital Research Outpost Alpha — Safety-Focused Layout",
+    "layout": {
+      "id": "layout-safety_focused-mxeh3bhn",
+      "name": "Orbital Research Outpost Alpha — Safety-Focused Layout",
+      "strategy": "safety_focused",
+      "mission": {
+        "id": "mission-alpha-4",
+        "name": "Orbital Research Outpost Alpha",
+        "crewSize": 4,
+        "missionDays": 180,
+        "habitatShape": "modular_station",
+        "moduleLength": 8.2,
+        "moduleRadius": 2.25,
+        "moduleCount": 3,
+        "requiredZones": [
+          "sleep",
+          "hygiene",
+          "food",
+          "exercise",
+          "work",
+          "medical",
+          "storage"
+        ],
+        "notes": "Microgravity LEO/Cis-Lunar orbital laboratory for 4 crew over a 180-day increment. Prioritizes acoustic sleep isolation and dual-hatch evacuation."
+      },
+      "modules": [
+        {
+          "id": "mod-node",
+          "name": "Central Hub Node",
+          "shape": "node",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 3.8,
+          "radius": 2.16,
+          "connections": [
+            "mod-hab",
+            "mod-lab",
+            "mod-dock",
+            "mod-radial"
+          ]
+        },
+        {
+          "id": "mod-hab",
+          "name": "Forward Crew Quarters Module",
+          "shape": "cylinder",
+          "position": [
+            -6,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 8.2,
+          "radius": 2.25,
+          "connections": [
+            "mod-node",
+            "mod-dock-fwd"
+          ]
+        },
+        {
+          "id": "mod-lab",
+          "name": "Aft Science & Countermeasures Module",
+          "shape": "cylinder",
+          "position": [
+            6,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 8.2,
+          "radius": 2.25,
+          "connections": [
+            "mod-node",
+            "mod-eclss"
+          ]
+        },
+        {
+          "id": "mod-dock",
+          "name": "Port Docking Airlock",
+          "shape": "docking_port",
+          "position": [
+            0,
+            0,
+            -3.05
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "length": 2.3,
+          "radius": 1.35,
+          "connections": [
+            "mod-node"
+          ]
+        },
+        {
+          "id": "mod-dock-fwd",
+          "name": "Forward Emergency Airlock",
+          "shape": "docking_port",
+          "position": [
+            -11.2,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 2.2,
+          "radius": 1.35,
+          "connections": [
+            "mod-hab"
+          ]
+        },
+        {
+          "id": "mod-eclss",
+          "name": "Aft ECLSS Life-Support Unit",
+          "shape": "life_support",
+          "position": [
+            11.35,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "length": 2.5,
+          "radius": 1.55,
+          "connections": [
+            "mod-lab"
+          ]
+        },
+        {
+          "id": "mod-radial",
+          "name": "Starboard Logistics & Galley Node",
+          "shape": "cylinder",
+          "position": [
+            0,
+            0,
+            5.098
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "length": 6.396,
+          "radius": 2.1374999999999997,
+          "connections": [
+            "mod-node"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "zone-sleep-1",
+          "name": "Crew Sleep Quarters",
+          "type": "sleep",
+          "moduleId": "mod-hab",
+          "position": [
+            -7.97,
+            0,
+            -1.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.45,
+            1.55,
+            1.22
+          ],
+          "volume": 4.63,
+          "noiseClass": "quiet"
+        },
+        {
+          "id": "zone-exercise-2",
+          "name": "Resistive Exercise",
+          "type": "exercise",
+          "moduleId": "mod-lab",
+          "position": [
+            7.97,
+            0,
+            1.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.45,
+            1.62,
+            1.22
+          ],
+          "volume": 4.84,
+          "noiseClass": "loud"
+        },
+        {
+          "id": "zone-medical-3",
+          "name": "Medical Bay",
+          "type": "medical",
+          "moduleId": "mod-node",
+          "position": [
+            -1.05,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.3,
+            1.45,
+            1.1
+          ],
+          "volume": 2.07,
+          "noiseClass": "quiet"
+        },
+        {
+          "id": "zone-hygiene-4",
+          "name": "Hygiene & Waste",
+          "type": "hygiene",
+          "moduleId": "mod-hab",
+          "position": [
+            -7.97,
+            0,
+            1.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.94,
+            1.62,
+            1.2
+          ],
+          "volume": 3.77,
+          "noiseClass": "moderate"
+        },
+        {
+          "id": "zone-food-5",
+          "name": "Galley & Dining",
+          "type": "food",
+          "moduleId": "mod-radial",
+          "position": [
+            1.18,
+            0,
+            3.56
+          ],
+          "rotation": [
+            0,
+            1.5707963267948966,
+            0
+          ],
+          "dimensions": [
+            2.17,
+            1.49,
+            1.12
+          ],
+          "volume": 3.62,
+          "noiseClass": "moderate"
+        },
+        {
+          "id": "zone-work-6",
+          "name": "Workstation & Lab",
+          "type": "work",
+          "moduleId": "mod-lab",
+          "position": [
+            7.97,
+            0,
+            -1.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.55,
+            1.6,
+            1.22
+          ],
+          "volume": 4.98,
+          "noiseClass": "loud"
+        },
+        {
+          "id": "zone-storage-7",
+          "name": "Logistics & Stowage",
+          "type": "storage",
+          "moduleId": "mod-hab",
+          "position": [
+            -4.03,
+            0,
+            -1.26
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            2.14,
+            1.55,
+            1.2
+          ],
+          "volume": 3.98,
+          "noiseClass": "quiet"
+        }
+      ],
+      "hatches": [
+        {
+          "id": "hatch-node-radial",
+          "label": "Starboard Module Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-radial",
+          "position": [
+            0,
+            0,
+            1.9
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-hab",
+          "label": "Forward Habitation Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-hab",
+          "position": [
+            -1.9,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-lab",
+          "label": "Aft Lab Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-lab",
+          "position": [
+            1.9,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-node-dock",
+          "label": "Port Airlock Hatch",
+          "moduleAId": "mod-node",
+          "moduleBId": "mod-dock",
+          "position": [
+            0,
+            0,
+            -1.9
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-port",
+          "label": "Primary Docking Exit",
+          "moduleAId": "mod-dock",
+          "moduleBId": null,
+          "position": [
+            0,
+            0,
+            -4.199999999999999
+          ],
+          "isExit": true
+        },
+        {
+          "id": "hatch-hab-fwd-dock",
+          "label": "Forward Airlock Hatch",
+          "moduleAId": "mod-hab",
+          "moduleBId": "mod-dock-fwd",
+          "position": [
+            -10.1,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-fwd",
+          "label": "Forward Emergency EVA Exit",
+          "moduleAId": "mod-dock-fwd",
+          "moduleBId": null,
+          "position": [
+            -12.3,
+            0,
+            0
+          ],
+          "isExit": true
+        },
+        {
+          "id": "hatch-lab-eclss",
+          "label": "Aft ECLSS Hatch",
+          "moduleAId": "mod-lab",
+          "moduleBId": "mod-eclss",
+          "position": [
+            10.1,
+            0,
+            0
+          ],
+          "isExit": false
+        },
+        {
+          "id": "hatch-exit-aft",
+          "label": "Aft Contingency EVA Exit",
+          "moduleAId": "mod-eclss",
+          "moduleBId": null,
+          "position": [
+            12.6,
+            0,
+            0
+          ],
+          "isExit": true
+        }
+      ],
+      "createdAt": "2026-12-08T09:04:21.995Z",
+      "updatedAt": "2026-12-08T09:04:21.995Z",
+      "version": 1
+    },
+    "validation": {
+      "totalScore": 97,
+      "uncappedScore": 97,
+      "cappedByCriticalSafety": false,
+      "categoryScores": {
+        "safety": 35,
+        "spaceEfficiency": 22,
+        "crewComfort": 20,
+        "accessibility": 10,
+        "functionalArrangement": 10
+      },
+      "issues": [
+        {
+          "id": "pass-bounds",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "Pressure Hull Envelope Check",
+          "affectedIds": [],
+          "measuredValue": "7 zones verified",
+          "limit": "Zero hull protrusions",
+          "reason": "All zones sit cleanly inside cylindrical pressure hull boundaries.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-overlaps",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "Collision-Free Placement",
+          "affectedIds": [],
+          "measuredValue": "0 overlaps",
+          "limit": "0 overlaps",
+          "reason": "No functional zones intersect or collide in 3D space.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-bfs",
+          "severity": "pass",
+          "category": "Safety",
+          "ruleName": "BFS Emergency Exit Connectivity",
+          "affectedIds": [],
+          "measuredValue": "7/7 zones connected",
+          "limit": "100% reachability",
+          "reason": "Every crew zone has a verified unobstructed graph path to an active exit hatch.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-acoustics",
+          "severity": "pass",
+          "category": "Crew Comfort",
+          "ruleName": "Sleep Acoustic Separation (NC-30 vs NC-50/60)",
+          "affectedIds": [],
+          "measuredValue": "All loud zones isolated",
+          "limit": "Sleep ≥ 3.2 m from Exercise, ≥ 2.2 m from Work",
+          "reason": "Preliminary adjacency check confirms Sleep quarters are buffered from loud operational zones.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "pass-nhv",
+          "severity": "pass",
+          "category": "Space Efficiency",
+          "ruleName": "Net Habitable Volume Target Met",
+          "affectedIds": [],
+          "measuredValue": "81.1 m³/crew",
+          "limit": "≥ 25.0 m³/crew",
+          "reason": "Habitable volume per crew member satisfies the mission-adapted NHV baseline.",
+          "suggestedFix": "No action needed."
+        },
+        {
+          "id": "zone-vol-medical",
+          "severity": "warning",
+          "category": "Space Efficiency",
+          "ruleName": "Medical Volume Undersized",
+          "affectedIds": [
+            "zone-medical-3"
+          ],
+          "measuredValue": "2.1 m³",
+          "limit": "≥ 3.0 m³ for 4 crew",
+          "reason": "Medical Bay volume is below the crew-scaled functional allocation.",
+          "suggestedFix": "Increase Medical dimensions in the Properties panel."
+        },
+        {
+          "id": "pass-med-access",
+          "severity": "pass",
+          "category": "Accessibility",
+          "ruleName": "Medical Egress Proximity",
+          "affectedIds": [
+            "zone-medical-3"
+          ],
+          "measuredValue": "5.3 m to exit",
+          "limit": "≤ 8.5 m",
+          "reason": "Medical Bay has direct, short-distance access to an active evacuation hatch.",
+          "suggestedFix": "No action needed."
+        }
+      ],
+      "criticalCount": 0,
+      "warningCount": 1,
+      "passedCount": 6,
+      "volumeStats": {
+        "totalHullVolume": 450.3,
+        "netHabitableVolume": 324.2,
+        "usedZoneVolume": 27.9,
+        "volumePerCrew": 81.1,
+        "targetVolumePerCrew": 25,
+        "corridorVolume": 296.3,
+        "utilizationRatio": 0.09,
+        "sharedVolumeSavings": 0
+      },
+      "exitPaths": [
+        {
+          "zoneId": "zone-sleep-1",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -7.97,
+              0,
+              -1.26
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.64
+        },
+        {
+          "zoneId": "zone-exercise-2",
+          "reachable": true,
+          "pathPoints": [
+            [
+              7.97,
+              0,
+              1.26
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              10.1,
+              0,
+              0
+            ],
+            [
+              11.35,
+              0,
+              0
+            ],
+            [
+              12.6,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-aft",
+          "hops": 4,
+          "distanceMeters": 8.94
+        },
+        {
+          "zoneId": "zone-medical-3",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -1.05,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 4,
+          "distanceMeters": 5.65
+        },
+        {
+          "zoneId": "zone-hygiene-4",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -7.97,
+              0,
+              1.26
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.64
+        },
+        {
+          "zoneId": "zone-food-5",
+          "reachable": true,
+          "pathPoints": [
+            [
+              1.18,
+              0,
+              3.56
+            ],
+            [
+              0,
+              0,
+              5.098
+            ],
+            [
+              0,
+              0,
+              1.9
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              -1.9
+            ],
+            [
+              0,
+              0,
+              -3.05
+            ],
+            [
+              0,
+              0,
+              -4.199999999999999
+            ]
+          ],
+          "exitHatchId": "hatch-exit-port",
+          "hops": 6,
+          "distanceMeters": 11.24
+        },
+        {
+          "zoneId": "zone-work-6",
+          "reachable": true,
+          "pathPoints": [
+            [
+              7.97,
+              0,
+              -1.26
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              10.1,
+              0,
+              0
+            ],
+            [
+              11.35,
+              0,
+              0
+            ],
+            [
+              12.6,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-aft",
+          "hops": 4,
+          "distanceMeters": 8.94
+        },
+        {
+          "zoneId": "zone-storage-7",
+          "reachable": true,
+          "pathPoints": [
+            [
+              -4.03,
+              0,
+              -1.26
+            ],
+            [
+              -6,
+              0,
+              0
+            ],
+            [
+              -10.1,
+              0,
+              0
+            ],
+            [
+              -11.2,
+              0,
+              0
+            ],
+            [
+              -12.3,
+              0,
+              0
+            ]
+          ],
+          "exitHatchId": "hatch-exit-fwd",
+          "hops": 4,
+          "distanceMeters": 8.64
+        }
+      ],
+      "rulesDisclaimer": "All thresholds are configurable engineering defaults for preliminary layout evaluation, not NASA flight certification. The 25 m³ per crew NHV reference originates from a NASA study of a 6-crew Mars Design Reference Mission (NTRS 20140016951). Acoustic ratings (NC-30 to NC-60) represent preliminary adjacency checks rather than full computational acoustic simulation."
+    },
+    "savedAt": "2026-12-08T09:04:21.995Z",
+    "storageSource": "server_local"
+  }
+]

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg: #141413;
+    --panel: #1C1C1A;
+    --line: #2E2E2B;
+    --text: #ECEAE4;
+    --muted: #98958C;
+    --accent: #C8B88A;
+    --danger: #D0675A;
+    --warning: #C99A4B;
+
+    --zone-sleep: #8E7FA8;
+    --zone-hygiene: #7FA39A;
+    --zone-food: #C08A5A;
+    --zone-exercise: #B06A72;
+    --zone-work: #8A9A6B;
+    --zone-medical: #D8D3C4;
+    --zone-storage: #7C7A74;
+
+    --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CAD scrollbars using palette variables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #141413 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

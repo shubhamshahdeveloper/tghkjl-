@@ -1,0 +1,6 @@
+{
+  "name": "HabiForge",
+  "description": "Browser-based 3D microgravity orbital habitat layout creator, validator, optimizer, and comparison workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
